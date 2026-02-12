@@ -1,0 +1,100 @@
+2026-02-12 17:28:17,718 | INFO | crypto_quant.scheduler | features={'price_change_percent': 3.0, 'volume_ratio': 2.5, 'orderbook_imbalance': -0.2, 'wallet_inflow_usdt': 700000.0, 'whale_moves': 3}
+2026-02-12 17:28:17,718 | INFO | crypto_quant.scheduler | result={'trap_detected': True, 'trap_type': 'bull_trap', 'confidence': 0.8, 'risk_score': 80, 'signals_confirmed': 3, 'reasoning': 'price+volume+wallet'}
+2026-02-12 17:28:17,719 | INFO | crypto_quant.scheduler | Signal stored for BTCUSDT at confidence 0.80
+2026-02-12 17:32:53,670 | INFO | crypto_quant.scheduler | features={'price_change_percent': 2.5, 'volume_ratio': 2.2, 'orderbook_imbalance': -0.29, 'wallet_inflow_usdt': 850000.0, 'whale_moves': 3}
+2026-02-12 17:32:53,672 | INFO | crypto_quant.scheduler | result={'trap_detected': True, 'trap_type': 'bull_trap', 'confidence': 0.82, 'risk_score': 82, 'signals_confirmed': 4, 'reasoning': 'price+volume+imbal+wallet: price 2.5%, vol 2.2x, inflow 0.85M'}
+2026-02-12 17:32:53,672 | INFO | crypto_quant.scheduler | Signal stored for BTCUSDT at confidence 0.82
+2026-02-12 17:35:06,516 | INFO | crypto_quant.scheduler | Scheduler started symbol=BTCUSDT interval=1m
+2026-02-12 17:35:28,305 | ERROR | crypto_quant.scheduler | Scheduler iteration failed: run_skill failed after retries: risk_score must equal round(confidence * 100)
+Traceback (most recent call last):
+  File "/Users/syednida/crypto_quant/engine.py", line 88, in run_skill
+    _validate_output(parsed)
+  File "/Users/syednida/crypto_quant/engine.py", line 169, in _validate_output
+    raise EngineError("risk_score must equal round(confidence * 100)")
+engine.EngineError: risk_score must equal round(confidence * 100)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/syednida/crypto_quant/scheduler.py", line 98, in run_scheduler
+    run_once()
+  File "/Users/syednida/crypto_quant/scheduler.py", line 82, in run_once
+    result = run_skill("skills/trap.skill", features)
+  File "/Users/syednida/crypto_quant/engine.py", line 98, in run_skill
+    raise EngineError(f"run_skill failed after retries: {last_err}") from last_err
+engine.EngineError: run_skill failed after retries: risk_score must equal round(confidence * 100)
+2026-02-12 17:41:44,844 | INFO | crypto_quant.scheduler | Scheduler started symbol=BTCUSDT interval=1m
+2026-02-12 17:41:50,540 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.059583884524755076, 'volume_ratio': 0.6975617347853333, 'orderbook_imbalance': -0.9040293012587051, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:41:50,541 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 5.96%, volume ratio 6.98x'}
+2026-02-12 17:42:56,283 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.0447158314067323, 'volume_ratio': 0.7623981450002697, 'orderbook_imbalance': -0.3636954229630191, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:42:56,283 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 4.5%, volume ratio 76%'}
+2026-02-12 17:44:02,495 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.0016041414517377996, 'volume_ratio': 0.6757999203968263, 'orderbook_imbalance': 0.7227970335040182, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:44:02,496 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 0.16%, volume ratio 67.58x'}
+2026-02-12 17:45:08,497 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.02680658439120156, 'volume_ratio': 0.011475240004917737, 'orderbook_imbalance': 0.37278651261564766, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:45:08,498 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 2.7%, volume ratio 1.1x'}
+2026-02-12 17:46:13,964 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.08560922090312996, 'volume_ratio': 0.13369810165685622, 'orderbook_imbalance': 0.9855498489461838, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:46:13,965 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 8.57%, volume ratio 13.37%'}
+2026-02-12 17:47:20,139 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.11373294392162146, 'volume_ratio': 0.14199965076145152, 'orderbook_imbalance': 0.9775344718279297, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:47:20,140 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 11%, volume ratio 14%'}
+2026-02-12 17:48:25,847 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.041545131581652336, 'volume_ratio': 0.23928687600818896, 'orderbook_imbalance': -0.960344206370167, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:48:25,848 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 4.15%, volume ratio 239%'}
+2026-02-12 17:49:30,980 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.10430413704460599, 'volume_ratio': 0.28114543045049856, 'orderbook_imbalance': -0.5599173948845271, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:49:30,981 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance'}
+2026-02-12 17:50:02,944 | INFO | crypto_quant.scheduler | Scheduler started symbol=BTCUSDT interval=1m
+2026-02-12 17:50:07,791 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.13414741189149865, 'volume_ratio': 0.04829577761986681, 'orderbook_imbalance': -0.939430600050621, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:50:07,791 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance'}
+2026-02-12 17:50:36,979 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.14854135273344296, 'volume_ratio': 0.5299002268527678, 'orderbook_imbalance': 0.714004174208046, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:50:36,980 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -14.85%, vol 53%'}
+2026-02-12 17:51:13,448 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.11861107271930368, 'volume_ratio': 0.06991604996774659, 'orderbook_imbalance': 0.6730414382557123, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:51:13,448 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -3.6%, imb-5%'}
+2026-02-12 17:51:42,242 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.08586694740060487, 'volume_ratio': 1.41422883722989, 'orderbook_imbalance': 0.8750726816886408, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:51:42,243 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -3% , imb-5%'}
+2026-02-12 17:52:19,032 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.049510267679129596, 'volume_ratio': 1.1672356187384023, 'orderbook_imbalance': -0.9951764721870661, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:52:19,033 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -0.5%, vol 1.2x'}
+2026-02-12 17:52:48,767 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.07905458194353318, 'volume_ratio': 1.7485062487953622, 'orderbook_imbalance': -0.9973914042801155, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:52:48,768 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -0.79%, imb-5%'}
+2026-02-12 17:53:26,275 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.1011018631439811, 'volume_ratio': 0.20243437200465833, 'orderbook_imbalance': 0.9314648800302168, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:53:26,277 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -1%, imb-93%'}
+2026-02-12 17:53:54,063 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.0964367553395232, 'volume_ratio': 0.6511757481238468, 'orderbook_imbalance': 0.8998899168070374, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:53:54,064 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -0.1%, vol +65%'}
+2026-02-12 17:54:31,586 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.046375708904239164, 'volume_ratio': 0.25597752370891985, 'orderbook_imbalance': 0.5698823827288438, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:54:31,586 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -0.47%, vol 25.6%'}
+2026-02-12 17:54:59,868 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.08081151307154477, 'volume_ratio': 0.407466195460958, 'orderbook_imbalance': -0.9916309099269243, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:54:59,868 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -3% imb'}
+2026-02-12 17:55:38,313 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.10049122501262077, 'volume_ratio': 0.20638365325406863, 'orderbook_imbalance': -0.20300134496686417, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:55:38,315 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -1%, vol 0.2x'}
+2026-02-12 17:56:06,532 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.05234316627286286, 'volume_ratio': 0.49424534344575877, 'orderbook_imbalance': -0.98000807788574, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:56:06,533 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -0.5%, imb-98%'}
+2026-02-12 17:56:44,046 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.07648268536197805, 'volume_ratio': 0.2523541411378525, 'orderbook_imbalance': 0.49751580160162934, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:56:44,047 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -0.76%, vol 25%'}
+2026-02-12 17:57:12,426 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.0033716925941113004, 'volume_ratio': 0.03870737329981753, 'orderbook_imbalance': 0.37376852385071974, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:57:12,427 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -0.34%, vol 3.9%'}
+2026-02-12 17:58:18,686 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.08613327890751038, 'volume_ratio': 0.1277151197616767, 'orderbook_imbalance': -0.3303208256017641, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:58:18,687 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 8.6%, volume ratio 12.7%'}
+2026-02-12 17:59:24,287 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.19621114293616188, 'volume_ratio': 0.29870223995477196, 'orderbook_imbalance': -0.29448432949666653, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 17:59:24,288 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 19.6%, volume ratio 2.9x'}
+2026-02-12 18:00:35,663 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.10206078846596502, 'volume_ratio': 0.3698744285039968, 'orderbook_imbalance': -0.36884785573698786, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:00:35,664 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 10.2%, volume ratio 36.97%'}
+2026-02-12 18:01:41,359 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.09849061548904353, 'volume_ratio': 0.4538489157613053, 'orderbook_imbalance': 0.3724981329352685, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:01:41,360 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 9.85%, volume ratio 45.38%'}
+2026-02-12 18:02:47,695 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.07366716843402998, 'volume_ratio': 0.846202676874995, 'orderbook_imbalance': -0.979025386513305, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:02:47,696 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change 7.37%, volume ratio 846%'}
+2026-02-12 18:03:53,626 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.16636762259298213, 'volume_ratio': 0.5044266992189684, 'orderbook_imbalance': -0.011424202010062208, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:03:53,627 | INFO | crypto_quant.scheduler | result={'trap_detected': True, 'trap_type': 'bear_trap', 'confidence': 0.75, 'risk_score': 75, 'signals_confirmed': 4, 'reasoning': 'price+volume: price -16.6%, vol 50%x'}
+2026-02-12 18:03:53,643 | ERROR | crypto_quant.scheduler | Scheduler iteration failed: no such table: signals
+Traceback (most recent call last):
+  File "/Users/syednida/crypto_quant/scheduler.py", line 98, in run_scheduler
+    run_once()
+  File "/Users/syednida/crypto_quant/scheduler.py", line 87, in run_once
+    save_signal(result=result, symbol=SYMBOL, features=dict(features))
+  File "/Users/syednida/crypto_quant/database.py", line 123, in save_signal
+    symbol_value,
+sqlite3.OperationalError: no such table: signals
+2026-02-12 18:04:59,880 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.14684095578562156, 'volume_ratio': 0.974022306424372, 'orderbook_imbalance': -0.39730413726937575, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:04:59,880 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -14.68%, vol 97.4%'}
+2026-02-12 18:06:05,494 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.1481711102804359, 'volume_ratio': 0.8154513873388509, 'orderbook_imbalance': 0.9573953774451285, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:06:05,495 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price -14.8%, vol 81.5%'}
+2026-02-12 18:09:22,628 | INFO | crypto_quant.scheduler | features={'price_change_percent': -0.10419400753441153, 'volume_ratio': 0.23293349331936214, 'orderbook_imbalance': 0.522089289454116, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:09:22,630 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+imbalance: price -1%, imb-5%'}
+2026-02-12 18:10:28,404 | INFO | crypto_quant.scheduler | features={'price_change_percent': 0.021678396858990517, 'volume_ratio': 0.45590227072222045, 'orderbook_imbalance': 0.25899157922386534, 'wallet_inflow_usdt': 0.0, 'whale_moves': 0}
+2026-02-12 18:10:28,405 | INFO | crypto_quant.scheduler | result={'trap_detected': False, 'trap_type': 'none', 'confidence': 0.2, 'risk_score': 20, 'signals_confirmed': 1, 'reasoning': 'price+volume: price change -0.2%, volume ratio 45%'}

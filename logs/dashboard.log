@@ -1,0 +1,21 @@
+2026-02-12 17:57:09,224 | INFO | crypto_quant.dashboard | Dashboard running at http://127.0.0.1:8080
+2026-02-12 17:59:09,260 | INFO | crypto_quant.dashboard | Dashboard running at http://127.0.0.1:8080
+2026-02-12 18:00:14,633 | INFO | crypto_quant.dashboard | Dashboard running at http://127.0.0.1:8080
+2026-02-12 18:01:30,230 | INFO | crypto_quant.dashboard | Dashboard running at http://127.0.0.1:8081
+2026-02-12 18:01:44,881 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-02-12 18:01:55,068 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-02-12 18:01:55,454 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2026-02-12 18:02:04,663 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET /api/live HTTP/1.1" 200 -
+2026-02-12 18:02:22,139 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET /api/live HTTP/1.1" 200 -
+2026-02-12 18:02:25,166 | ERROR | crypto_quant.dashboard | Save failed: table signals has no column named wallet_inflow_usdt
+Traceback (most recent call last):
+  File "/Users/syednida/crypto_quant/dashboard.py", line 203, in do_POST
+    save_signal(result=result, symbol=str(symbol), features=features)
+  File "/Users/syednida/crypto_quant/database.py", line 140, in save_signal
+    conn.execute(sql, row)
+sqlite3.OperationalError: table signals has no column named wallet_inflow_usdt
+2026-02-12 18:02:25,168 | INFO | crypto_quant.dashboard | 127.0.0.1 - "POST /api/save HTTP/1.1" 500 -
+2026-02-12 18:03:35,926 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-02-12 18:03:43,299 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET /api/live HTTP/1.1" 200 -
+2026-02-12 18:04:16,817 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET /api/live HTTP/1.1" 200 -
+2026-02-12 18:09:41,119 | INFO | crypto_quant.dashboard | 127.0.0.1 - "GET / HTTP/1.1" 200 -

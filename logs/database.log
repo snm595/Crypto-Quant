@@ -1,0 +1,13 @@
+2026-02-12 17:28:17,714 | INFO | crypto_quant.database | Database initialized at /private/var/folders/t8/gv89q8mx6ys14rljmx7pqxl00000gp/T/pytest-of-syednida/pytest-0/test_database_insert_and_expor0/test_data.db
+2026-02-12 17:28:17,716 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.55
+2026-02-12 17:32:41,069 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 17:35:06,515 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 17:41:44,843 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 17:50:02,944 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 17:56:21,228 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 17:57:09,195 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 17:59:09,239 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:00:07,202 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:00:14,620 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:01:10,695 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:01:30,225 | INFO | crypto_quant.database | Database initialized at data.db

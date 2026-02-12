@@ -1,0 +1,51 @@
+2026-02-12 17:28:17,709 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:35:06,899 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:35:17,988 | ERROR | crypto_quant.engine | run_skill error attempt=1 err=risk_score must equal round(confidence * 100)
+2026-02-12 17:35:18,594 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=2
+2026-02-12 17:35:22,893 | ERROR | crypto_quant.engine | run_skill error attempt=2 err=risk_score must equal round(confidence * 100)
+2026-02-12 17:35:24,095 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=3
+2026-02-12 17:35:28,304 | ERROR | crypto_quant.engine | run_skill error attempt=3 err=risk_score must equal round(confidence * 100)
+2026-02-12 17:36:28,706 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:40:20,744 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:40:26,311 | ERROR | crypto_quant.engine | run_skill error attempt=1 err=risk_score must equal round(confidence * 100)
+2026-02-12 17:40:26,917 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=2
+2026-02-12 17:40:30,953 | ERROR | crypto_quant.engine | run_skill error attempt=2 err=risk_score must equal round(confidence * 100)
+2026-02-12 17:40:32,156 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=3
+2026-02-12 17:40:36,529 | ERROR | crypto_quant.engine | run_skill error attempt=3 err=risk_score must equal round(confidence * 100)
+2026-02-12 17:41:34,918 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:41:45,298 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:42:51,138 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:43:57,172 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:45:03,079 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:46:08,854 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:47:14,310 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:48:20,795 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:49:26,198 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:50:03,329 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:50:31,385 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:51:08,504 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:51:37,342 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:52:13,908 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:52:42,610 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:53:19,399 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:53:49,208 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:54:26,647 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:54:54,811 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:55:31,947 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:56:00,248 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:56:39,082 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:57:07,242 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:58:12,975 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 17:59:19,148 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:00:24,978 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:01:36,012 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:01:59,741 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:02:17,209 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:02:41,724 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:03:38,211 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:03:48,117 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:04:11,626 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:04:54,012 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:06:00,320 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:07:06,243 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
+2026-02-12 18:10:22,995 | INFO | crypto_quant.engine | Calling Ollama model=phi3 attempt=1
