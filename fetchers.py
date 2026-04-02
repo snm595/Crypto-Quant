@@ -149,8 +149,57 @@ def fetch_orderbook_top(symbol: str, limit: int = 10, timeout: int = 10) -> dict
     return {"bids": bids, "asks": asks}
 
 
+def fetch_binance_agg_trades(
+    symbol: str,
+    limit: int = 100,
+    from_id: int | None = None,
+    start_time: int | None = None,
+    timeout: int = 10,
+) -> list:
+    """
+    Fetch Binance aggregated trades.
+
+    Args:
+        symbol: Trading pair, e.g. BTCUSDT.
+        limit: Maximum rows to return (Binance max is 1000).
+        from_id: Optional aggTrade id cursor.
+        start_time: Optional start time in ms.
+        timeout: Request timeout in seconds.
+
+    Returns:
+        List of aggregated trade objects.
+    """
+    print(f"[DEBUG] fetch_binance_agg_trades: symbol={symbol}, limit={limit}, from_id={from_id}")
+
+    if not symbol:
+        raise ValueError("symbol is required")
+    if limit <= 0 or limit > 1000:
+        raise ValueError("limit must be in range 1..1000")
+    if from_id is not None and from_id < 0:
+        raise ValueError("from_id must be >= 0")
+    if start_time is not None and start_time < 0:
+        raise ValueError("start_time must be >= 0")
+
+    params: dict[str, Any] = {"symbol": symbol.upper(), "limit": int(limit)}
+    if from_id is not None:
+        params["fromId"] = int(from_id)
+    if start_time is not None:
+        params["startTime"] = int(start_time)
+
+    url = f"{BINANCE_API_BASE}/api/v3/aggTrades"
+    print(f"[DEBUG] Requesting URL: {url} with params: {params}")
+    data = _request_json(url=url, params=params, timeout=timeout)
+    print(f"[DEBUG] API response count: {len(data) if isinstance(data, list) else 'not a list'}")
+    if data and len(data) > 0:
+        print(f"[DEBUG] First trade: {data[0]}")
+        print(f"[DEBUG] Last trade: {data[-1]}")
+    if not isinstance(data, list):
+        raise FetcherError("Unexpected aggTrades payload format")
+    return data
+
+
 def compute_orderbook_imbalance(orderbook: dict) -> float:
-    """Compute orderbook imbalance in range [-1.0, 1.0]."""
+    """Compute top-20 notional orderbook imbalance in range [-1.0, 1.0]."""
     if not isinstance(orderbook, dict):
         raise ValueError("orderbook must be a dict")
 
@@ -158,12 +207,14 @@ def compute_orderbook_imbalance(orderbook: dict) -> float:
     asks = orderbook.get("asks", [])
 
     try:
-        sum_bids_qty = sum(float(level[1]) for level in bids)
-        sum_asks_qty = sum(float(level[1]) for level in asks)
+        top_bids = bids[:20]
+        top_asks = asks[:20]
+        bid_notional = sum(float(level[0]) * float(level[1]) for level in top_bids)
+        ask_notional = sum(float(level[0]) * float(level[1]) for level in top_asks)
     except (IndexError, TypeError, ValueError) as exc:
         raise FetcherError("Malformed orderbook levels") from exc
 
-    imbalance = (sum_bids_qty - sum_asks_qty) / (sum_bids_qty + sum_asks_qty + 1e-9)
+    imbalance = (bid_notional - ask_notional) / (bid_notional + ask_notional + 1e-9)
     if imbalance > 1.0:
         return 1.0
     if imbalance < -1.0:

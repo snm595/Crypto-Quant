@@ -11,3 +11,74 @@
 2026-02-12 18:00:14,620 | INFO | crypto_quant.database | Database initialized at data.db
 2026-02-12 18:01:10,695 | INFO | crypto_quant.database | Database initialized at data.db
 2026-02-12 18:01:30,225 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:12:02,606 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:12:58,721 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:13:08,967 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:13:22,015 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:15:08,745 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:15:58,152 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:15:59,578 | INFO | crypto_quant.database | Database initialized at /private/var/folders/t8/gv89q8mx6ys14rljmx7pqxl00000gp/T/pytest-of-syednida/pytest-1/test_database_insert_and_expor0/test_data.db
+2026-02-12 18:15:59,580 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.55
+2026-02-12 18:16:33,488 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:24:13,570 | INFO | crypto_quant.database | Database initialized at /private/var/folders/t8/gv89q8mx6ys14rljmx7pqxl00000gp/T/pytest-of-syednida/pytest-2/test_database_insert_and_expor0/test_data.db
+2026-02-12 18:24:13,572 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.55
+2026-02-12 18:24:25,761 | INFO | crypto_quant.database | Database initialized at /private/var/folders/t8/gv89q8mx6ys14rljmx7pqxl00000gp/T/pytest-of-syednida/pytest-3/test_database_insert_and_expor0/test_data.db
+2026-02-12 18:24:25,763 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.55
+2026-02-12 18:27:20,913 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:39:26,284 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:40:01,253 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-12 18:42:16,611 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:42:40,483 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-12 18:44:51,000 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-12 18:47:41,464 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 13:29:38,628 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 13:29:43,794 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 13:31:31,166 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 13:38:46,314 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 14:07:52,314 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 20:04:58,961 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 20:04:59,712 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 20:17:16,858 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 20:25:08,051 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-13 20:27:54,310 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 20:45:59,453 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 20:46:12,158 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 21:03:03,329 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 21:09:57,382 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 21:10:10,076 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-13 21:11:12,867 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-13 21:14:42,498 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-13 21:14:44,704 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-13 21:15:07,511 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-13 21:18:06,361 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-13 21:21:11,176 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-13 21:24:41,697 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-20 21:54:05,515 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-20 21:56:12,442 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.95
+2026-02-20 21:56:28,312 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.05
+2026-02-20 21:58:45,687 | INFO | crypto_quant.database | Signal saved for BTCUSDT with confidence 0.20
+2026-02-20 22:02:31,395 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-20 22:10:07,590 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-20 22:10:45,221 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:11:13,931 | INFO | crypto_quant.database | Signal saved for BNBUSDT with confidence 0.00
+2026-02-20 22:11:26,249 | INFO | crypto_quant.database | Signal saved for SOLUSDT with confidence 0.76
+2026-02-20 22:11:27,081 | INFO | crypto_quant.database | Signal saved for SOLUSDT with confidence 0.76
+2026-02-20 22:11:33,681 | INFO | crypto_quant.database | Signal saved for XRPUSDT with confidence 0.20
+2026-02-20 22:11:44,430 | INFO | crypto_quant.database | Signal saved for ADAUSDT with confidence 0.84
+2026-02-20 22:13:22,735 | INFO | crypto_quant.database | Signal saved for DOGEUSDT with confidence 0.00
+2026-02-20 22:13:25,778 | INFO | crypto_quant.database | Signal saved for DOGEUSDT with confidence 0.00
+2026-02-20 22:13:42,081 | INFO | crypto_quant.database | Signal saved for AVAXUSDT with confidence 0.20
+2026-02-20 22:13:47,194 | INFO | crypto_quant.database | Signal saved for AVAXUSDT with confidence 0.20
+2026-02-20 22:13:52,509 | INFO | crypto_quant.database | Signal saved for LINKUSDT with confidence 0.00
+2026-02-20 22:14:00,960 | INFO | crypto_quant.database | Signal saved for DOTUSDT with confidence 0.00
+2026-02-20 22:14:19,694 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.01
+2026-02-20 22:14:51,208 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:51,925 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:52,359 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:52,792 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:53,092 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:53,341 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:53,625 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:14:53,857 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.05
+2026-02-20 22:16:03,051 | INFO | crypto_quant.database | Database initialized at data.db
+2026-02-20 22:17:46,460 | INFO | crypto_quant.database | Signal saved for ETHUSDT with confidence 0.25

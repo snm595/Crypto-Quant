@@ -1,4 +1,4 @@
-"""Local LLM execution engine using Ollama."""
+"""Local LLM execution engine using Ollama (with rule-based fallback)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 REQUIRED_KEYS = {
@@ -51,11 +52,64 @@ def _get_logger() -> logging.Logger:
 
 LOGGER = _get_logger()
 
+# Internal cache for whale pressure acceleration (process-memory only)
+_LAST_WHALE_PRESSURE_SCORE: float | None = None
+
 
 def run_skill(skill_path: str, inputs: dict, timeout: int = 30) -> dict:
     """Run local skill prompt against Ollama and return validated JSON output."""
     if not isinstance(inputs, dict):
         raise EngineError("inputs must be a dictionary")
+
+    # Internal feature: whale_pressure_score (keeps external payload schema unchanged)
+    try:
+        global _LAST_WHALE_PRESSURE_SCORE
+
+        wallet_in = float(inputs.get("wallet_inflow_usdt", 0.0) or 0.0)
+        wallet_out = float(inputs.get("wallet_outflow_usdt", 0.0) or 0.0)
+        volume_ratio = float(inputs.get("volume_ratio", 0.0) or 0.0)
+        ob_raw = inputs.get("orderbook_imbalance")
+        orderbook_imbalance = float(ob_raw) if ob_raw is not None else None
+        price_change_percent = float(inputs.get("price_change_percent", 0.0) or 0.0)
+
+        net_whale = wallet_in - wallet_out
+        whale_intensity = abs(net_whale) / (1.0 + max(volume_ratio, 0.0))
+
+        alignment_bonus = 0.75
+        if orderbook_imbalance is not None and net_whale != 0.0:
+            if (orderbook_imbalance > 0 and net_whale > 0) or (orderbook_imbalance < 0 and net_whale < 0):
+                alignment_bonus = 1.5
+
+        whale_pressure_score = float(whale_intensity * alignment_bonus)
+
+        print(f"WHALE_NET: net_whale={net_whale:.2f} inflow={wallet_in:.2f} outflow={wallet_out:.2f}")
+        print(
+            "WHALE_ALIGNMENT:"
+            f" orderbook_imbalance={orderbook_imbalance if orderbook_imbalance is not None else 'None'}"
+            f" alignment_bonus={alignment_bonus}"
+        )
+        print(
+            "WHALE_PRESSURE_SCORE:"
+            f" whale_intensity={whale_intensity:.4f} whale_pressure_score={whale_pressure_score:.4f}"
+        )
+
+        prev_wps = float(_LAST_WHALE_PRESSURE_SCORE) if _LAST_WHALE_PRESSURE_SCORE is not None else 0.0
+        whale_pressure_acceleration = float(whale_pressure_score - prev_wps)
+        _LAST_WHALE_PRESSURE_SCORE = float(whale_pressure_score)
+
+        print(f"WHALE_PRESSURE_PREV: prev_whale_pressure_score={prev_wps:.4f}")
+        print(f"WHALE_PRESSURE_ACCELERATION: whale_pressure_acceleration={whale_pressure_acceleration:.4f}")
+
+        # Inject as extra input to the skill (does not alter persisted DB schema unless caller stores it)
+        inputs = dict(inputs)
+        inputs["whale_pressure_score"] = whale_pressure_score
+        inputs["whale_pressure_acceleration"] = whale_pressure_acceleration
+    except Exception:
+        pass
+
+    # Debug print for wallet features
+    if any(key in inputs for key in ["wallet_inflow_usdt", "whale_moves", "buy_whale_moves", "sell_whale_moves"]):
+        print(f"ENGINE_RECEIVED_WALLET: {{'wallet_inflow_usdt': {inputs.get('wallet_inflow_usdt', 0)}, 'whale_moves': {inputs.get('whale_moves', 0)}, 'buy_whale_moves': {inputs.get('buy_whale_moves', 0)}, 'sell_whale_moves': {inputs.get('sell_whale_moves', 0)}}}")
 
     model, system_block = _read_skill(skill_path)
     prompt = f"{system_block.strip()}\n\nINPUT:\n{json.dumps(inputs, ensure_ascii=True)}"
@@ -69,6 +123,17 @@ def run_skill(skill_path: str, inputs: dict, timeout: int = 30) -> dict:
             "num_ctx": 2048,
         },
     }
+
+    # ── Quick connectivity probe: skip Ollama entirely if it's not running ──
+    _ollama_available = True
+    try:
+        probe = requests.head("http://localhost:11434", timeout=1.5)
+    except (RequestsConnectionError, Timeout, OSError):
+        _ollama_available = False
+        LOGGER.warning("Ollama not reachable — using rule-based fallback")
+
+    if not _ollama_available:
+        return _rule_based_score(inputs)
 
     max_retries = 2
     last_err: Exception | None = None
@@ -86,6 +151,30 @@ def run_skill(skill_path: str, inputs: dict, timeout: int = 30) -> dict:
             cleaned = _clean_text(raw_text)
             parsed = _extract_first_json(cleaned)
             _validate_output(parsed)
+
+            # Moderate confidence boost when whale pressure + price acceleration align
+            try:
+                wps = float(inputs.get("whale_pressure_score", 0.0) or 0.0)
+                wpa = float(inputs.get("whale_pressure_acceleration", 0.0) or 0.0)
+                pcp = float(inputs.get("price_change_percent", 0.0) or 0.0)
+                ob_raw = inputs.get("orderbook_imbalance")
+                ob = float(ob_raw) if ob_raw is not None else 0.0
+                if wps >= 5000.0 and abs(pcp) >= 2.0:
+                    boosted = min(float(parsed.get("confidence", 0.0)) + 0.05, 1.0)
+                    parsed["confidence"] = float(boosted)
+                    parsed["risk_score"] = int(round(float(boosted) * 100))
+
+                orderbook_strength = abs(ob)
+                accel_strength = max(0.0, float(wpa))
+                orderbook_factor = min(orderbook_strength / 0.5, 1.0)
+                accel_factor = min(accel_strength / 5000.0, 1.0)
+                soft_bonus = 0.05 * orderbook_factor * accel_factor
+                boosted = min(float(parsed.get("confidence", 0.0)) + float(soft_bonus), 1.0)
+                parsed["confidence"] = float(boosted)
+                parsed["risk_score"] = int(round(float(boosted) * 100))
+            except Exception:
+                pass
+
             return parsed
         except (requests.RequestException, ValueError, EngineError, KeyError) as exc:
             last_err = exc
@@ -95,7 +184,103 @@ def run_skill(skill_path: str, inputs: dict, timeout: int = 30) -> dict:
                 continue
             break
 
-    raise EngineError(f"run_skill failed after retries: {last_err}") from last_err
+    # If Ollama was available but failed mid-request, fall back gracefully
+    LOGGER.warning("Ollama failed after retries — using rule-based fallback. last_err=%s", last_err)
+    return _rule_based_score(inputs)
+
+
+def _rule_based_score(inputs: dict) -> dict:
+    """Deterministic trap scoring used when Ollama is unavailable."""
+    price_chg   = abs(float(inputs.get("price_change_percent", 0.0) or 0.0))
+    vol_ratio   = float(inputs.get("volume_ratio", 1.0) or 1.0)
+    ob_raw      = inputs.get("orderbook_imbalance")
+    ob          = float(ob_raw) if ob_raw is not None else 0.0
+    whale_moves = int(inputs.get("whale_moves", 0) or 0)
+    wps         = float(inputs.get("whale_pressure_score", 0.0) or 0.0)
+    wallet_in   = float(inputs.get("wallet_inflow_usdt", 0.0) or 0.0)
+    wallet_out  = float(inputs.get("wallet_outflow_usdt", 0.0) or 0.0)
+
+    score = 0.0
+    signals = 0
+    reasons: list[str] = []
+
+    # Signal 1 — sharp price move
+    if price_chg >= 2.0:
+        score += 0.25
+        signals += 1
+        reasons.append(f"Sharp price move {price_chg:.2f}%")
+    elif price_chg >= 1.0:
+        score += 0.12
+        signals += 1
+        reasons.append(f"Moderate price move {price_chg:.2f}%")
+
+    # Signal 2 — volume spike
+    if vol_ratio >= 3.0:
+        score += 0.25
+        signals += 1
+        reasons.append(f"High volume spike {vol_ratio:.1f}x")
+    elif vol_ratio >= 1.5:
+        score += 0.12
+        signals += 1
+        reasons.append(f"Elevated volume {vol_ratio:.1f}x")
+
+    # Signal 3 — orderbook imbalance
+    if abs(ob) >= 0.4:
+        score += 0.20
+        signals += 1
+        reasons.append(f"Strong OB imbalance {ob:.3f}")
+    elif abs(ob) >= 0.2:
+        score += 0.10
+        signals += 1
+        reasons.append(f"OB imbalance {ob:.3f}")
+
+    # Signal 4 — whale activity
+    if whale_moves >= 5 or wps >= 1000:
+        score += 0.20
+        signals += 1
+        reasons.append(f"Whale pressure detected (moves={whale_moves} wps={wps:.0f})")
+    elif whale_moves >= 2:
+        score += 0.08
+        signals += 1
+        reasons.append(f"Mild whale activity (moves={whale_moves})")
+
+    # Signal 5 — wallet flow divergence
+    net_flow = wallet_in - wallet_out
+    if abs(net_flow) >= 500_000:
+        score += 0.10
+        signals += 1
+        reasons.append(f"Large net wallet flow ${net_flow:,.0f}")
+
+    confidence = round(min(score, 1.0), 4)
+    risk_score = int(round(confidence * 100))
+    trap_detected = confidence >= 0.60 and signals >= 2
+
+    # Determine trap direction
+    price_raw = float(inputs.get("price_change_percent", 0.0) or 0.0)
+    if not trap_detected:
+        trap_type = "none"
+    elif price_raw > 0:
+        trap_type = "bull_trap"
+    else:
+        trap_type = "bear_trap"
+
+    reasoning = (
+        "; ".join(reasons) if reasons
+        else "No significant signals. Market appears stable."
+    ) + " [rule-based fallback — Ollama offline]"
+
+    LOGGER.info(
+        "rule_based_score trap=%s conf=%.3f signals=%d",
+        trap_type, confidence, signals,
+    )
+    return {
+        "trap_detected": trap_detected,
+        "trap_type": trap_type,
+        "confidence": confidence,
+        "risk_score": risk_score,
+        "signals_confirmed": signals,
+        "reasoning": reasoning,
+    }
 
 
 def _read_skill(skill_path: str) -> tuple[str, str]:
